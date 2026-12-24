@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<!-- v4 sons reais -->
+<!-- v5 sons reais -->
 <title>Brinquedinho de Natal da Sally 🎄</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -49,12 +49,12 @@ button:active{transform:scale(.96)}
  <h1>🐶 Bichinhos</h1>
  <p class="sub">Toca no bichinho, Sally!</p>
  <div class="animals">
-  <div class="animal" onclick="animal(this,'lion','duck','cow','bird','cat','dog','Cachorro! Au au!',523)">🐶<small>Cachorro</small></div>
-  <div class="animal" onclick="animal(this,'lion','duck','cow','bird','cat','dog','Gatinho! Miau!',659)">🐱<small>Gatinho</small></div>
-  <div class="animal" onclick="animal(this,'lion','duck','cow','bird','cat','dog','Passarinho! Piu piu!',784)">🐦<small>Passarinho</small></div>
-  <div class="animal" onclick="animal(this,'lion','duck','cow','bird','cat','dog','Vaquinha! Muuu!',440)">🐮<small>Vaquinha</small></div>
-  <div class="animal" onclick="animal(this,'lion','duck','cow','bird','cat','dog','Patinho! Quá quá!',587)">🦆<small>Patinho</small></div>
-  <div class="animal" onclick="animal(this,'lion','duck','cow','bird','cat','dog','Leãozinho! Raaar!',392)">🦁<small>Leãozinho</small></div>
+  <div class="animal" onclick="animal(this,'dog','Cachorro! Au au!',523)">🐶<small>Cachorro</small></div>
+  <div class="animal" onclick="animal(this,'cat','Gatinho! Miau!',659)">🐱<small>Gatinho</small></div>
+  <div class="animal" onclick="animal(this,'bird','Passarinho! Piu piu!',784)">🐦<small>Passarinho</small></div>
+  <div class="animal" onclick="animal(this,'cow','Vaquinha! Muuu!',440)">🐮<small>Vaquinha</small></div>
+  <div class="animal" onclick="animal(this,'duck','Patinho! Quá quá!',587)">🦆<small>Patinho</small></div>
+  <div class="animal" onclick="animal(this,'lion','Leãozinho! Raaar!',392)">🦁<small>Leãozinho</small></div>
  </div>
  <button onclick="show('s2')">Próxima brincadeira ▶</button>
 </div>
@@ -118,14 +118,8 @@ function noise(t,dur,freq,peak=.4,q=1){const src=AC.createBufferSource();src.buf
  src.start(t);src.stop(t+dur+.05)}
 function pop(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
  noise(t,.16,900,.9,.6);osc('sine',320,60,t,.14,.5)}catch(e){}}
-function sound(type){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
- if(type==='dog'){[0,.22].forEach(d=>{noise(t+d,.13,420,.8,1.2);osc('square',210,110,t+d,.13,.22)})}
- else if(type==='cat'){osc('sawtooth',620,980,t,.28,.12);osc('sawtooth',980,520,t+.28,.34,.12)}
- else if(type==='bird'){[0,.16,.32].forEach((d,i)=>osc('sine',2400+i*300,3200,t+d,.11,.18))}
- else if(type==='cow'){osc('sawtooth',150,95,t,.8,.3);osc('sawtooth',225,140,t,.8,.12)}
- else if(type==='duck'){[0,.2].forEach(d=>{osc('sawtooth',340,180,t+d,.15,.3);noise(t+d,.12,1100,.25,2)})}
- else if(type==='lion'){noise(t,.9,240,.7,.8);osc('sawtooth',85,55,t,.9,.35)}
-}catch(e){}}
+const AUDIOS={};for(const k in SOUNDS){AUDIOS[k]=new Audio(SOUNDS[k]);AUDIOS[k].preload='auto'}
+function sound(type){try{for(const k in AUDIOS){AUDIOS[k].pause();AUDIOS[k].currentTime=0}AUDIOS[type].play()}catch(e){}}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.92;u.pitch=1.25;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function sparks(x,y){['⭐','✨','💖','🎉'].forEach((e,i)=>{const s=document.createElement('div');s.className='spark';s.textContent=e;
  s.style.left=(x-14+i*22)+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1150)})}
